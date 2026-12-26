@@ -12,7 +12,8 @@
 
 示例为导出快照。换机后请按使用说明重新安装本地依赖和连接 Notion。工作台不会自动加载示例中的私人项目数据。原作者代码和各项第三方资源的许可见相应目录。
 
-[![CI](https://github.com/bbds2802-maker/shiqu-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/bbds2802-maker/shiqu-studio/actions/workflows/ci.yml)
+原项目的 [CI 配置](docs/ci.yml.example) 以示例保存。当前仓库未启用 GitHub Actions 自动检查。可在本机运行 `npm run lint` 和 `node --test web/studio/*.test.mjs`。
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563eb.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.13-339933.svg)](https://nodejs.org/)
 
