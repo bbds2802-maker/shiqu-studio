@@ -1,3 +1,10 @@
+import { withArt, artNote } from "./motion-export.mjs";
+import {
+  withMotion,
+  summary,
+  normalizeMotion,
+  openingText,
+} from "./motion.mjs";
 import {
   layoutOf,
   hasHost,
@@ -222,7 +229,9 @@ export const srt = (shots) =>
     .join("\n");
 function composition(d, shots, duration) {
   const cues = subtitles(shots),
-    title = Array.from(d.cover || d.name)
+    title = Array.from(
+      normalizeMotion(d.motion).hook ? openingText(d) : d.cover || d.name,
+    )
       .slice(0, 22)
       .join("");
   const timeData = JSON.stringify({
@@ -494,20 +503,31 @@ export async function produce(dir, d, options, assets, path, progress) {
     .join("\n\n");
   await writeFile(
     join(work, "index.html"),
-    staged
-      ? presenterComposition(
-          d,
-          shots,
-          duration,
-          subtitles(shots),
-          escape,
-          options,
-        )
-      : composition(d, shots, duration),
+    await withArt(
+      withMotion(
+        staged
+          ? presenterComposition(
+              d,
+              shots,
+              duration,
+              subtitles(shots),
+              escape,
+              options,
+            )
+          : composition(d, shots, duration),
+        d,
+        shots,
+        subtitles(shots),
+        duration,
+      ),
+      d,
+      shots,
+      work,
+    ),
   );
   await writeFile(
     join(dir, "treatment.md"),
-    `# ${d.name}\n\n${d.style?.name || "AI 生活发现"}\n\n${shootingPlan(d, shots)}\n\n## 素材与剪辑\n\n${notes}\n\n${d.checklist || ""}`,
+    `# ${d.name}\n\n${d.style?.name || "AI 生活发现"}\n\n${shootingPlan(d, shots)}\n\n## 动效\n\n${summary(d.motion)}\n${artNote(d)}\n\n## 素材与剪辑\n\n${notes}\n\n${d.checklist || ""}`,
   );
   progress("Huashu Motion · 合成画面、运镜与字幕");
   await cmd(

@@ -1186,3 +1186,581 @@ details[open] > summary {
   flex-shrink: 0;
   white-space: nowrap;
 }
+
+/* Motion library */
+#art [hidden],
+#fx [hidden] {
+  display: none !important;
+}
+.fx-saved {
+  background: #f3f8ef;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin: 13px 0;
+}
+.art-columns,
+.fx-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) clamp(282px, 25vw, 372px);
+  gap: 22px;
+}
+.fx-grid {
+  grid-template-columns: clamp(262px, 24vw, 340px) minmax(0, 1fr);
+  margin-top: 20px;
+}
+#artSite,
+#fxDraft {
+  max-width: 230px;
+}
+.art-filters {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  padding: 20px 0 16px;
+}
+.art-filters button {
+  background: transparent;
+  border-color: transparent;
+  flex-shrink: 0;
+  padding: 7px 13px;
+}
+.art-filters button[aria-pressed="true"],
+.fx-tools button[aria-pressed="true"] {
+  background: #183e34;
+  color: white;
+}
+#artList,
+.fx-gallery {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.art-card,
+.fx-tile {
+  min-width: 0;
+  position: relative;
+}
+.art-choose,
+.fx-select {
+  padding: 0;
+  overflow: hidden;
+  width: 100%;
+  display: block;
+  text-align: left;
+  border-radius: 14px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.art-choose:hover,
+.fx-select:hover {
+  box-shadow: 0 6px 20px #19443315;
+}
+.art-choose[aria-pressed="true"],
+.fx-select[aria-pressed="true"],
+.fx-packs button[aria-pressed="true"] {
+  border-color: #12835e;
+  box-shadow: 0 0 0 2px #12835e;
+}
+.art-thumb,
+#artMain,
+.fx-swatch {
+  display: block;
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #101621;
+}
+.art-card:nth-child(3n + 1) .art-thumb {
+  background: linear-gradient(138deg, #253452, #101923);
+}
+.art-card:nth-child(3n + 2) .art-thumb {
+  background: linear-gradient(155deg, #40244d, #15132b);
+}
+#artMain {
+  border-radius: 11px;
+  background: radial-gradient(ellipse at 28% 8%, #343859, #131626 86%);
+}
+.art-thumb img,
+#artMain video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+#artMain:has(video) {
+  aspect-ratio: 4/3;
+}
+#artMain video {
+  object-fit: contain;
+  background: #080d12;
+}
+.art-thumb i {
+  position: absolute;
+  bottom: 9px;
+  left: 11px;
+  color: white;
+  font-size: 17px;
+  text-shadow: 1px 2px 6px #000;
+}
+.fx-meta {
+  display: block;
+  font-weight: 630;
+  font-size: 14px;
+  padding: 11px 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fx-meta small,
+.fx-tabs small,
+.fx-packs small {
+  display: block;
+  font-weight: 430;
+  margin-top: 3px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.fx-pin,
+.art-pin {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: #10162173;
+  color: white;
+  border-radius: 50%;
+  border: 0;
+  font-size: 17px;
+}
+.art-pin:hover,
+.fx-pin:hover,
+.art-pin[aria-pressed="true"],
+.fx-pin[aria-pressed="true"] {
+  background: #18332d;
+  color: #fefa89;
+}
+#artMore {
+  margin: 20px auto;
+  display: flex;
+}
+.art-inspect,
+.fx-screen {
+  position: sticky;
+  top: 12px;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  min-width: 0;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+}
+.art-inspect label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+#artText,
+.art-inspect select {
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+#artOptions {
+  display: flex;
+  gap: 12px;
+}
+#artOptions label:first-child {
+  flex: 1;
+}
+#artColor {
+  width: 47px;
+  height: 41px;
+  padding: 3px;
+  cursor: pointer;
+}
+#artDesc p,
+.fx-note {
+  font-size: 13px;
+}
+.art-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 5px 0;
+  font-size: 12px;
+}
+#artApply {
+  flex: 1;
+}
+.fx-screen {
+  gap: 10px;
+}
+.fx-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9/16;
+  max-width: 300px;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #102231;
+}
+.fx-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  width: 720px;
+  height: 1280px;
+  overflow: hidden;
+}
+.fx-stage,
+.fx-art,
+.fx-art video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fx-art {
+  background: #102231 url(/motion-cover.jpg) center/cover no-repeat;
+}
+.fx-art video {
+  background: #102231;
+}
+.fx-title {
+  position: absolute;
+  left: 28px;
+  top: 52px;
+  font-size: 34px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: #cbff72;
+  font-weight: bold;
+}
+.fx-line {
+  position: absolute;
+  bottom: 117px;
+  left: 24px;
+  width: 672px;
+  text-align: center;
+  color: white;
+}
+.fx-line span {
+  font-size: 39px;
+  font-weight: 650;
+  line-height: 1.4;
+  padding: 9px 17px;
+  border-radius: 14px;
+  background: rgba(8, 22, 27, 0.87);
+  overflow-wrap: anywhere;
+}
+.fx-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fx-controls button {
+  padding: 4px;
+  white-space: nowrap;
+}
+.fx-controls input {
+  padding: 0;
+  width: 100%;
+  flex: 1;
+  cursor: pointer;
+}
+.fx-source {
+  font-size: 12px;
+  text-align: center;
+}
+.fx-work {
+  min-width: 0;
+}
+.fx-packs,
+.fx-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.fx-packs button {
+  padding: 15px 10px;
+  gap: 10px;
+  text-align: left;
+  font-weight: 650;
+  border-radius: 12px;
+}
+.fx-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #173d33;
+  color: #c8fe71;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+.fx-packs button:nth-child(2) .fx-mark {
+  background: #c1e4fe;
+  color: #245794;
+}
+.fx-packs button:nth-child(3) .fx-mark {
+  background: #fce7c9;
+  color: #b35315;
+}
+.fx-lib {
+  padding: 16px;
+}
+.fx-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.fx-tabs button {
+  display: block;
+  padding: 9px 5px;
+  border: none;
+  border-radius: 9px;
+  font-weight: 630;
+}
+.fx-tabs button[aria-pressed="true"] {
+  background: #e3f4e9;
+  color: #14513d;
+}
+.fx-tools {
+  margin-bottom: 14px;
+}
+.fx-tools input {
+  flex: 1;
+  min-width: 90px;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+.fx-tools select {
+  font-size: 13px;
+  padding: 7px;
+}
+.fx-gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 4px;
+  max-height: 405px;
+  overflow-y: auto;
+}
+.fx-swatch {
+  display: grid;
+  place-items: center;
+  color: #ceff7d;
+  aspect-ratio: 2/1;
+  min-height: 65px;
+  font-size: clamp(15px, 1.35vw, 22px);
+  font-weight: 760;
+  background: linear-gradient(120deg, #243e37, #0b251c);
+}
+.fx-tile[data-type="caption"] .fx-swatch {
+  background: #23354b;
+  color: #bae5ff;
+}
+.fx-tile[data-type="end"] .fx-swatch {
+  background: #433667;
+  color: #ffe9b1;
+}
+.fx-tile[data-type="cut"] .fx-swatch {
+  background: #263432 url(/motion-cover.jpg) center 60% / cover;
+  font-size: 30px;
+  color: white;
+}
+.fx-swatch i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.fx-tile .fx-meta {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.fx-tile small {
+  font-size: 11px;
+}
+.fx-tips {
+  margin-top: 9px;
+}
+.fx-apply {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 6px;
+}
+.fx-note {
+  flex: 1;
+  min-width: 142px;
+}
+@media (min-width: 1550px) {
+  #artList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1270px) {
+  #artList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fx-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fx-mark {
+    display: none;
+  }
+}
+@media (max-width: 1070px) {
+  .fx-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fx-packs {
+    gap: 6px;
+  }
+  .fx-packs button {
+    padding: 12px 5px;
+  }
+  .fx-tabs button {
+    font-size: 12px;
+  }
+  .art-columns,
+  .fx-grid {
+    gap: 13px;
+  }
+}
+@media (max-width: 830px) {
+  .art-columns,
+  .fx-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .art-inspect,
+  .fx-screen {
+    position: static;
+    max-height: none;
+    order: -1;
+    width: 100%;
+  }
+  .art-columns > div,
+  .fx-work {
+    width: 100%;
+  }
+  .fx-window {
+    max-width: 167px;
+  }
+  .fx-screen {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .fx-window {
+    grid-row: 1/4;
+  }
+  .art-inspect {
+    grid-template-columns: 1fr 1fr;
+  }
+  .art-inspect > * {
+    min-width: 0;
+  }
+  .art-inspect label,
+  .art-inspect p {
+    font-size: 12px;
+  }
+  .fx-controls {
+    flex-wrap: wrap;
+  }
+  .fx-controls input {
+    flex-basis: 100%;
+  }
+  .fx-controls button {
+    order: 1;
+  }
+  #artList,
+  .fx-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fx-source {
+    text-align: left;
+  }
+}
+@media (max-width: 580px) {
+  #artList,
+  .fx-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .art-inspect {
+    grid-template-columns: 100%;
+    gap: 8px;
+  }
+  #artMain {
+    max-width: 275px;
+    width: 100%;
+    justify-self: center;
+  }
+  .heading #artSite,
+  .heading #artSearch {
+    flex: 1;
+    min-width: 0;
+    width: 44%;
+  }
+  .fx-lib {
+    padding: 9px;
+  }
+  .fx-tabs small,
+  .fx-packs small {
+    font-size: 10px;
+  }
+  .fx-packs button {
+    font-size: 12px;
+  }
+  .fx-tile .fx-meta {
+    padding: 6px;
+  }
+  .art-filters button {
+    padding: 6px 9px;
+  }
+  .fx-tile .fx-pin {
+    right: 3px;
+    top: 4px;
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+  }
+  .fx-tabs button {
+    padding: 8px 0;
+  }
+  .fx-tabs {
+    gap: 1px;
+  }
+  .sections.flex {
+    gap: 3px;
+  }
+  .sections.flex > button {
+    padding: 7px 9px;
+  }
+  .fx-apply .fx-note {
+    flex-basis: 100%;
+  }
+  .fx-tools label {
+    font-size: 12px;
+  }
+}
+
+.fx-art video,
+#artMain video {
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+}

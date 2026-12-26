@@ -1,3 +1,6 @@
+import { pick, getArt } from "./artwork.mjs";
+import { artNote } from "./motion-export.mjs";
+import { normalizeMotion } from "./motion.mjs";
 import { hostDemo } from "./host-demo.mjs";
 import { hasHost, shootingPlan } from "./presenter.mjs";
 import { join } from "node:path";
@@ -94,7 +97,9 @@ export function projects(root, state, save) {
     }
     if (route === "shootingPlan") {
       guard(d, "找不到拍摄稿");
-      return { text: shootingPlan(d) };
+      return {
+        text: [shootingPlan(d), artNote(d)].filter(Boolean).join("\n\n"),
+      };
     }
     if (route === "practice") {
       const prior = state.drafts.find((t) => t.demo && !t.hostDemo);
@@ -145,6 +150,27 @@ export function projects(root, state, save) {
       state.activeTemplate = data.id;
       save();
       return {};
+    }
+    if (route === "art") {
+      guard(d, "找不到拍摄稿");
+      const art = pick(data.art);
+      if (data.art) {
+        guard(art && d.shots[art.shot], "请选择可用的动效和镜头");
+        guard(
+          getArt(art).hf ||
+            (art.shot !== d.reveal && d.shots[art.shot].layout !== "full"),
+          "请避开关键揭晓和全屏真人镜头",
+        );
+      }
+      d.art = art;
+      save();
+      return { art };
+    }
+    if (route === "motion") {
+      guard(d, "找不到拍摄稿");
+      d.motion = normalizeMotion(data.motion);
+      save();
+      return d.motion;
     }
     if (route === "saveEdit") {
       guard(

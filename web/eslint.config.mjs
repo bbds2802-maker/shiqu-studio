@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     ".next/**",
     ".workbench/**",
+    "studio/motion-vendor/lottie.min.js",
     "dist/**",
     "out/**",
     "build/**",

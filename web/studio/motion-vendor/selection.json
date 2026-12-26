@@ -1,0 +1,10 @@
+{
+"hook":[
+ ["弹力登场","vivify.popIn",470],["极速掠入","animate.lightSpeedIn",380],["推近聚焦","magic.puffIn",360],["翻牌亮相","animate.flipInX",540],["跳跃落版","vivify.jumpInRight",520],["侧身弹出","animate.jackInTheBox",480],["镜头拉开","magic.vanishIn",420],["旋风入场","magic.twisterInDown",490],["果冻弹入","animate.bounceIn",480],["横向展开","vivify.pullLeft",380],["透视翻起","magic.perspectiveDownReturn",460],["转盘亮相","vivify.spinIn",510]
+],
+"caption":[
+ ["轻轻上浮","animate.fadeInUp",235],["左侧滑入","animate.fadeInLeft",220],["右侧滑入","animate.fadeInRight",220],["从小放大","animate.zoomIn",215],["柔和显现","animate.fadeIn",225],["底部升起","vivify.fadeInBottom",230],["短促回弹","vivify.popInBottom",290],["折叠展开","vivify.pullUp",265],["横向推进","vivify.driveInLeft",265],["空间落入","magic.spaceInUp",290]
+],
+"end":[
+ ["心跳两拍","animate.heartBeat",620],["橡皮拉伸","animate.rubberBand",570],["轻快点头","animate.headShake",550],["庆祝摇摆","animate.tada",640],["微微放大","animate.pulse",450],["钟摆晃动","animate.swing",610],["果冻晃动","animate.jello",625],["蓄力回弹","vivify.pulsate",460],["碰撞反弹","vivify.hitLeft",490],["跳球落地","vivify.ball",590]
+]}

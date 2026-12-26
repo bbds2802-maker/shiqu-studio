@@ -1,3 +1,4 @@
+import { normalizeMotion, openingText, hookStyle } from "./motion.mjs";
 export const layouts = {
   screen: "产品全屏",
   full: "真人全屏",
@@ -43,6 +44,7 @@ export function presenterComposition(
   escape,
   options,
 ) {
+  const hook = !!normalizeMotion(d.motion).hook;
   const has = hasHost(d),
     guide = has && !options.host;
   const data = JSON.stringify({
@@ -81,10 +83,12 @@ export function presenterComposition(
  <div id="film" data-composition-id="film" data-om-signature="off" data-duration="${duration}" data-width="720" data-height="1280">
  <div id="product" data-om-id="product"><div id="zoom">${movie("screen", "base")}</div></div>
  <div id="person" data-om-id="presenter">${has ? (guide ? slate : movie("speaker", "speaker")) : ""}</div>
- <div class="badge">${escape(
-   Array.from(d.product?.name || d.cover || d.name)
-     .slice(0, 22)
-     .join(""),
+ <div class="badge" ${hook ? 'style="' + hookStyle + "font-size:" + (Array.from(openingText(d)).length > 15 ? 52 : 76) + "px;" + (layoutOf(d, 0) === "pip" ? "top:260px;" : "") + '"' : ""}>${escape(
+   hook
+     ? openingText(d)
+     : Array.from(d.product?.name || d.cover || d.name)
+         .slice(0, 22)
+         .join(""),
  )}</div>
  ${cues.map((q, i) => `<div class="caption" id="q${i}" data-om-id="caption${i}"><span>${escape(q.line)}</span></div>`).join("")}
  <div class="proof"></div></div>
@@ -102,7 +106,7 @@ export function presenterComposition(
  Object.assign(document.querySelector("#product").style,{height:half?"640px":"1280px",visibility:key==="full"?"hidden":"visible"});
  const scale=proof||!z?1:1+.10*(.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,(t-start)/(end-start))*1.45)));
  Object.assign(document.querySelector("#zoom").style,{transform:"scale("+scale+")",transformOrigin:x*100+"% "+y*100+"%"});
- document.querySelector(".badge").style.visibility=(proof||half||t>3.1)?"hidden":"visible";
+ document.querySelector(".badge").style.visibility=(proof||(${hook} ? i>0||t>3.1 : half||t>3.1))?"hidden":"visible";
  }
  tl.fromTo(clock,{t:0},{t:duration,duration,ease:"none",onUpdate:()=>pose(clock.t)},0);pose(0);
  tl.fromTo(".proof",{scaleX:0},{scaleX:1,duration,ease:"none"},0);

@@ -1,3 +1,5 @@
+import { getArt } from "./artwork.mjs";
+import { summary } from "./motion.mjs";
 import { layouts, layoutOf, hasHost } from "./presenter.mjs";
 import {
   $,
@@ -44,6 +46,7 @@ export {
 let editDraft, timer;
 
 function modePage() {
+  if (["motion", "materials"].includes(page)) return "make";
   return ["style", "detail", "leaders"].includes(page)
     ? "home"
     : ["products", "drafts"].includes(page)
@@ -51,6 +54,27 @@ function modePage() {
       : page;
 }
 function sections() {
+  if (modePage() === "make") {
+    const current = db.drafts.find((t) => t.id === id) || db.drafts[0];
+    return (
+      '<div class="sections flex">' +
+      [
+        ["make", "录屏制片"],
+        ["materials", "动效广场"],
+        ["motion", "视频动效"],
+      ]
+        .map(([key, label]) =>
+          btn(
+            "nav:" + key + ":" + (current?.id || ""),
+            label,
+            "",
+            page === key ? "soft" : "ghost",
+          ),
+        )
+        .join("") +
+      "</div>"
+    );
+  }
   const list = {
     home: [
       ["home", "视频收件箱"],
@@ -251,6 +275,23 @@ function recording(d) {
    )
    .join("")}</div>`;
 }
+function currentArt(d) {
+  const a = getArt(d.art);
+  if (!a) return "";
+  return (
+    '<div class="fx-saved flex spread"><span>第 ' +
+    (a.shot + 1) +
+    " 镜 · " +
+    (a.hf ? "Higgsfield 拍摄建议" : "广场动效") +
+    " · <b>" +
+    esc(a.name) +
+    "</b> " +
+    esc(a.hf?.tip || (["模板", "文字"].includes(a.kind) ? a.title : "")) +
+    "</span>" +
+    btn("clearArt:" + d.id, "移除", "trash-2", "ghost") +
+    "</div>"
+  );
+}
 function production() {
   const d = db.drafts.find((t) => t.id === id) || db.drafts[0],
     setup = d?.setup || {},
@@ -268,7 +309,8 @@ function production() {
    d.id,
  )}</select></label>
  <div class="flex">${btn("change:" + d.id, "编辑稿件", "pen-line")}${btn("speech:" + d.id, "复制口播", "copy")}${btn("sub:" + d.id, "下载字幕", "download")}</div>
- ${recording(d)}<details><summary>录屏清单 · ${d.shots.length} 镜</summary>${d.shots.map((s, i) => info(i + 1 + " · " + s.purpose, s.visual)).join("")}${info("检查", d.checklist)}</details>
+ <div class="fx-saved flex spread"><span><b>本稿动效</b>&ensp;${esc(summary(d.motion))}</span><div class="flex">${btn("nav:motion:" + d.id, "选动效", "wand-sparkles", "soft")}${btn("nav:materials:" + d.id, "动效广场", "film")}</div></div>
+ ${currentArt(d)}${recording(d)}<details><summary>录屏清单 · ${d.shots.length} 镜</summary>${d.shots.map((s, i) => info(i + 1 + " · " + s.purpose, s.visual)).join("")}${info("检查", d.checklist)}</details>
  </div>
  <div class="panel pad band"><h3>02 添加自己的素材</h3><p>每份不超过 1 GB、10 分钟。参考视频不会加入制作。请仅使用自己有权使用的素材。</p>
  <div class="flex addFiles">${[
@@ -394,6 +436,15 @@ async function flowAction(a, k) {
     await refresh(false);
     go("make", r.id);
     return;
+  }
+  if (a === "clearArt") {
+    await api("art", { id: k, art: null });
+    d.art = null;
+    document
+      .querySelector('[data-a="clearArt:' + k + '"]')
+      ?.closest(".fx-saved")
+      ?.remove();
+    return toast("已移除");
   }
   if (a === "change") return editScript(d);
   if (a === "remake" || a === "make") return go("make", k);

@@ -1,3 +1,5 @@
+import { motionPage, startGallery } from "./motion-ui.mjs";
+import { materialPage, startMaterials } from "./materials.mjs";
 import {
   leaders,
   domestic,
@@ -226,7 +228,7 @@ function rail() {
   $("#rail").innerHTML =
     `<div class="brand"><span class="logo"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><rect x="3" y="8" rx="10" width="34" height="25" fill="#bcfc79"/><circle cx="14" cy="20" r="4" fill="#193529"/><circle cx="26" cy="20" r="4" fill="#193529"/><path d="M19 9Q16 1 8 4M21 9Q25 0 32 4" fill="none" stroke="#bcfc79" stroke-width="3"/></svg></span><strong>拾趣</strong></div><div class="subtitle">AI 生活发现工作台</div>
  <nav>${nav.map(([p, title, i], n) => btn("nav:" + p, `<span>${title}</span>${totals[n] ? `<small>${totals[n]}</small>` : ""}`, i, modePage() === p ? "active" : "")).join("")}</nav>
- <div class="bottom">${btn("settings", "本机与隐私", "settings-2", "ghost")}<div class="local"><i></i> 本机运行</div></div>`;
+ <div class="bottom">${btn("nav:materials", "动效广场", "sparkles", "ghost")} ${btn("settings", "本机与隐私", "settings-2", "ghost")}<div class="local"><i></i> 本机运行</div></div>`;
 }
 const art = `<svg class="illustration" viewBox="0 0 320 218" fill="none" aria-hidden="true">
  <ellipse cx="165" cy="192" rx="115" ry="11" fill="#abcfae" opacity=".6"/>
@@ -505,7 +507,10 @@ function style() {
 function drafts() {
   return `<div class="heading"><div><h1>拍摄稿</h1><p>让观众看到一个具体的生活瞬间。</p></div>${btn("draft", "新建拍摄稿", "plus", "primary")}</div><div class="panel pad">${db.drafts.map((v, i) => `<div class="line"><div class="flex spread"><h3>${esc(v.name)}</h3><small>${date(v.created)}</small></div><p>${esc(v.openingA)}</p><div class="flex">${btn("change:" + v.id, "编辑分镜", "film")}${btn("make:" + v.id, "去制作", "clapperboard", "primary")}${btn("download:" + i, "导出 Markdown", "download")}${cl("remove:drafts:" + v.id, "trash-2", "移除")}</div></div>`).join("") || empty("暂无拍摄稿", "从产品线索创建，或者直接输入你想介绍的小工具。")}</div>`;
 }
+let dispose;
 function render() {
+  dispose?.();
+  dispose = null;
   rail();
   main.innerHTML =
     sections() +
@@ -518,7 +523,12 @@ function render() {
       detail,
       ideas,
       make: production,
+      motion: () => motionPage(db, id, esc),
+      materials: () => materialPage(db, id, esc),
     }[page]();
+  const ctx = { db, id, go, api, refresh, fail, toast };
+  if (page === "motion") dispose = startGallery(ctx);
+  if (page === "materials") dispose = startMaterials(ctx);
 }
 function file(name, body, suffix = ".md") {
   const a = document.createElement("a");
@@ -699,6 +709,7 @@ async function action(str) {
       "hostDemo",
       "shootingPlan",
       "change",
+      "clearArt",
       "remake",
       "make",
       "switch",
@@ -712,7 +723,7 @@ async function action(str) {
   )
     return flowAction(a, k);
   if (a === "close") return close();
-  if (a === "nav") return go(k);
+  if (a === "nav") return go(k, v);
   if (a === "open")
     return !row?.result ? toast(row?.progress || "等待分析") : go("detail", k);
   if (a === "settings")
@@ -1070,6 +1081,8 @@ if (
     "drafts",
     "ideas",
     "make",
+    "motion",
+    "materials",
   ].includes(landing)
 ) {
   page = landing;
@@ -1097,6 +1110,8 @@ window.addEventListener("hashchange", () => {
       "drafts",
       "ideas",
       "make",
+      "motion",
+      "materials",
     ].includes(p)
   )
     go(p, k || "");

@@ -142,6 +142,14 @@ for (const j of state.jobs) {
   if (["active", "queued"].includes(j.status)) enqueue(j);
 }
 const allowed = new Set([
+  "materials.mjs",
+  "artwork.mjs",
+  "motion-assets.mjs",
+  "hf-examples.mjs",
+  "motion.mjs",
+  "motion-ui.mjs",
+  "motion-frames.mjs",
+  "motion-cover.jpg",
   "presenter.mjs",
   "leaders.mjs",
   "domestic.mjs",
@@ -437,7 +445,7 @@ const app = createServer(async (req, res) => {
   res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.higgsfield.ai https://static-public-media.higgsfield.ai https://d29nkk4626dxhc.cloudfront.net; media-src 'self' https://cdn.higgsfield.ai https://static-public-media.higgsfield.ai https://d29nkk4626dxhc.cloudfront.net; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
   );
   try {
     guard(req.headers.host === host, "仅限本机访问");
@@ -446,6 +454,13 @@ const app = createServer(async (req, res) => {
     if (req.method === "GET") {
       if (route === "health")
         return json({ ok: true, service: "shiqu", pid: process.pid });
+      if (route === "lottie.min.js")
+        return serve(
+          req,
+          res,
+          join(studio, "motion-vendor", route),
+          "text/javascript",
+        );
       if (!route || allowed.has(route)) {
         const name = route || "index.html";
         return serve(
@@ -456,6 +471,14 @@ const app = createServer(async (req, res) => {
             "index.html": "text/html",
             "app.js": "text/javascript",
             "flow.js": "text/javascript",
+            "materials.mjs": "text/javascript",
+            "artwork.mjs": "text/javascript",
+            "motion-assets.mjs": "text/javascript",
+            "hf-examples.mjs": "text/javascript",
+            "motion.mjs": "text/javascript",
+            "motion-frames.mjs": "text/javascript",
+            "motion-ui.mjs": "text/javascript",
+            "motion-cover.jpg": "image/jpeg",
             "presenter.mjs": "text/javascript",
             "leaders.mjs": "text/javascript",
             "domestic.mjs": "text/javascript",
