@@ -1,0 +1,96 @@
+{
+  "name": "这是小红书？试开《半岛环线》",
+  "product": {
+    "name": "半岛环线",
+    "origin": "share",
+    "site": "https://www.xiaohongshu.com/explore/6af68134000000002501c14e",
+    "leaderId": "cn-way-ai",
+    "pace": "fast",
+    "platform": "小红书"
+  },
+  "pitch": "让观众先猜游戏跑在哪，再和你一起挑战第一个弯。",
+  "promise": "认识 Way 的赛车小工具，知道从哪里试开。",
+  "payoff": "小红书笔记里的小游戏真的能操作吗？用自己一镜到底的转弯来验证。",
+  "reveal": 3,
+  "referenceUse": "借 Way 的实机画面和再见溪谷的猜结果思路。你是试玩者，保留开发者署名。",
+  "openingA": "这是小红书？",
+  "hookVisualA": "用你自己的实玩录屏，从半岛环线入弯前半秒开始，画面只留车头和前方道路。",
+  "openingB": "你猜在哪玩？",
+  "hookVisualB": "首帧只露赛道，手指短按方向键，下一镜才退回笔记。",
+  "cover": "小红书里能开赛车？",
+  "alternatives": "这条山路，竟然藏在笔记里",
+  "copy": "今天试试 Way 的 AI 创造社分享的《半岛环线》。光看这段山路，你能猜到它藏在哪儿吗？",
+  "tags": "#AI小游戏 #小红书小工具 #半岛环线",
+  "checklist": "拍前确认原笔记和游戏在当前设备可用。先实际跑一次，再按结果修改台词与发布文案。只用自己有权使用的录屏，关闭游戏音乐。真人原声录够 13 秒。两次过弯要用同一个位置。",
+  "source": "https://www.xiaohongshu.com/explore/6af68134000000002501c14e",
+  "shots": [
+    {
+      "start": 0,
+      "end": 1.5,
+      "layout": "screen",
+      "purpose": "先让人猜平台",
+      "voice": "这是小红书？",
+      "visual": "用你自己的实玩录屏，从半岛环线入弯前半秒开始，画面只留车头和前方道路。",
+      "direction": "画外音，带一点不敢相信的语气。",
+      "sound": "保留真人原声，关闭游戏音乐",
+      "delay": 0
+    },
+    {
+      "start": 1.5,
+      "end": 3.7,
+      "layout": "pip",
+      "purpose": "交代作者和产品",
+      "voice": "Way 做的《半岛环线》。",
+      "visual": "回到 Way 的原笔记，点进实际游戏入口。作者名和游戏名不要被遮住。",
+      "direction": "右上小窗，指一下入口。",
+      "sound": "保留真人原声，关闭游戏音乐",
+      "delay": 0
+    },
+    {
+      "start": 3.7,
+      "end": 5.5,
+      "layout": "split",
+      "purpose": "提出挑战",
+      "voice": "这弯，能不撞吗？",
+      "visual": "上半屏同一处弯道，确认方向键和道路都可见。下半屏真人握手机。",
+      "direction": "眼睛盯着弯道，身体略向一侧倾。",
+      "sound": "保留真人原声，关闭游戏音乐",
+      "delay": 0
+    },
+    {
+      "start": 5.5,
+      "end": 8.5,
+      "layout": "screen",
+      "purpose": "完整过弯",
+      "voice": "",
+      "visual": "让转向、擦边和出弯连在一起，撞了也保留实际结果。",
+      "direction": "不说话，不要放大画面。",
+      "sound": "保留真人原声，关闭游戏音乐",
+      "delay": 0
+    },
+    {
+      "start": 8.5,
+      "end": 10.3,
+      "layout": "full",
+      "purpose": "真人回应",
+      "voice": "你看这一下！",
+      "visual": "真实反应，全屏真人，手机放到下巴以下。",
+      "direction": "根据结果换成「差点！」或「撞了！」，不要预演结果。",
+      "sound": "保留真人原声，关闭游戏音乐",
+      "delay": 0
+    },
+    {
+      "start": 10.3,
+      "end": 13,
+      "layout": "screen",
+      "purpose": "交给观众",
+      "voice": "换你开，能过吗？",
+      "visual": "回放最险的一瞬，再定格在能找到游戏的真实入口。",
+      "direction": "画外音。最后留一拍。",
+      "sound": "保留真人原声，关闭游戏音乐",
+      "delay": 0
+    }
+  ],
+  "id": "bdfb1a9f-5e33-4b0b-85c4-7e0d0371d9c1",
+  "created": 1798293142938
+}

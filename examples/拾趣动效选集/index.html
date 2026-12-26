@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh" data-om-signature="off"><meta charset="utf-8"><title>拾趣 · 八种竖屏动效</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif}#film{position:relative;width:540px;height:960px;overflow:hidden;background:#15362e;line-height:1.22;letter-spacing:-1px}
+section{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:var(--paper);color:var(--ink);--paper:#f8f4e7;--ink:#143d34;--lime:#bef979;--orange:#fc754c;--sky:#b6d7ff}
+section.dark{background:var(--ink);color:var(--paper)}
+section:first-of-type{visibility:visible}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:38px;right:38px;font-weight:600;letter-spacing:1.5px;font-size:18px;z-index:8}
+header{top:45px}footer{bottom:51px;font-size:17px;letter-spacing:1px}
+header em{font:700 17px monospace;letter-spacing:2px}
+header b{display:flex;align-items:center;gap:11px}
+header b:before{content:"";width:13px;height:13px;background:var(--orange);border-radius:20px}
+h1{position:absolute;left:36px;top:124px;margin:0;letter-spacing:-3px;font-size:59px;line-height:1.17}h1 strong{color:var(--lime)}
+svg{display:block;overflow:visible}small{font:600 19px/1.2 monospace;letter-spacing:1px}
+.box{border:3px solid var(--ink);box-shadow:7px 8px 0 var(--ink);background:#fffefa;border-radius:32px;overflow:hidden;color:var(--ink)}
+.center{display:grid;place-items:center}.abs{position:absolute}
+#window{left:50px;top:328px;width:440px;height:436px;transform-origin:66% 68%}
+#listen{background:var(--ink);color:var(--lime);border-radius:60px;font-size:26px;font-weight:600;width:282px;height:72px;left:76px;top:328px;display:flex;align-items:center;justify-content:center;gap:16px}
+.wave{display:flex;align-items:center;gap:4px;height:42px}.wave i{width:5px;border-radius:12px;background:currentColor}
+#cursor{top:743px;left:276px;z-index:4}
+#ring{width:70px;height:70px;border:5px solid var(--orange);border-radius:100%;left:242px;top:708px;opacity:0}
+#photo{left:38px;top:302px;width:464px;height:484px;overflow:hidden;border-radius:28px}
+#photo svg{height:100%;position:absolute;left:50%;transform:translateX(-50%)}
+#color{position:absolute;inset:0;overflow:hidden}
+#split{position:absolute;width:5px;height:100%;background:white;top:0;left:0}
+#split b{position:absolute;top:48%;left:-29px;width:64px;height:64px;background:white;border-radius:100%;font:700 27px monospace;color:#184739}
+#results{top:331px;left:44px;width:452px;padding:10px 24px}
+.item{display:flex;height:132px;align-items:center;gap:18px;font-size:27px;font-weight:650}.item+.item{border-top:2px dashed #d5ded3}.item b{margin-left:auto;font-size:20px}.item svg{width:88px;background:#eaf5d7;border-radius:50%}
+#circle{left:152px;top:492px;width:154px;pointer-events:none;z-index:3}
+#giant{left:33px;top:169px;font-size:96px;line-height:1.06;letter-spacing:-7px;font-weight:900}
+#giant span{display:inline-block} #giant div{overflow:hidden;padding:0 6px 12px}
+#bird4 path:first-of-type{stroke:var(--paper)}#bird4{width:340px;bottom:115px;left:88px;transform-origin:50% 89%}
+#subtitle{font-size:40px;width:100%;top:696px;font-weight:700;text-align:center;white-space:nowrap}
+#subtitle span{display:inline-block;padding:4px 5px;position:relative;z-index:1}
+#subtitle i{display:block;position:absolute;inset:0;z-index:-1;background:var(--lime);border-radius:11px;transform-origin:left;transform:scaleX(0)}
+#digits{height:299px;overflow:hidden;left:50px;top:260px;font-size:310px;line-height:299px;font-family:Arial,sans-serif;font-weight:800;letter-spacing:-17px}
+#digits div{height:299px}#digits i{font-style:normal;display:block;line-height:299px}#count{position:absolute;left:314px;top:427px;font-size:88px;font-weight:800}
+.perch{bottom:146px;width:146px;transform-origin:bottom center}
+.node{position:absolute;top:348px;left:37px;background:#fffefa;border:3px solid var(--ink);color:var(--ink);box-shadow:5px 6px 0 var(--ink);width:155px;height:172px;display:grid;place-items:center;border-radius:31px;font-size:23px;font-weight:700;align-content:center;gap:7px}.node svg{width:91px}
+#note2{left:341px;top:595px;background:#bff781}
+#award{width:350px;height:350px;border-radius:50%;top:313px;left:95px;background:var(--lime);border:12px solid var(--paper);box-shadow:0 0 0 4px var(--lime)}
+#award svg{width:260px}
+.flake{position:absolute;left:265px;top:500px;width:11px;height:24px;border-radius:3px}
+</style>
+<div id="film" data-composition-id="film" data-width="540" data-height="960" data-duration="28" data-om-signature="off"></div>
+<script>
+const frame=document.getElementById('film'),tl=gsap.timeline({paused:true});window.__timelines={film:tl};
+const ink='#143d34',lime='#bef979',orange='#fc754c',blue='#81b4ff';
+function bird(body=orange,wing='#ffbc58',turn=false){return `<svg viewBox="0 0 210 200" aria-hidden="true"><g transform="${turn?'translate(210 0) scale(-1 1)':''}" stroke="${ink}" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+<path d="M82 150v34H66m56-38v38h-15" fill="none"/><path d="M164 58l36 16-37 12" fill="#ffcf4c"/>
+<path d="M23 94Q40 103 73 77C90 3 166 7 176 69Q197 163 106 167Q41 166 23 94Z" fill="${body}"/>
+<path d="M18 82Q38 126 98 84Q125 107 93 130Q46 157 18 82Z" fill="${wing}"/>
+<circle cx="146" cy="62" r="7" fill="${ink}"/><path d="M153 96q-11 5-21 1" fill="none" stroke="#fff4cd" stroke-width="10"/></g></svg>`}
+const waves=`<div class="wave">${[10,24,33,20,12,28,19].map(h=>`<i style="height:${h}px"></i>`).join('')}</div>`;
+function scene(i,name,title,body,theme='',text='概念示意'){
+frame.insertAdjacentHTML('beforeend',`<section class="${theme}" id="seq${i}" data-om-id="scene${i}"><header><b>${name}</b><em>0${i} / 08</em></header><h1>${title}</h1>${body}<footer><span>${text}</span><span>✳　AI 生活发现</span></footer></section>`);
+const t=(i-1)*3.5,s='#seq'+i;
+tl.addLabel('scene:motion'+i,t).set(s,{autoAlpha:1},t).set(s,{autoAlpha:0},t+3.5);
+return (target,a,b,at,dur,ease='power3.out')=>tl.fromTo(s+' '+target,a,{...b,duration:dur,ease,immediateRender:false},t+at)}
+const landscape=`<svg viewBox="0 0 500 470" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="470" fill="#85bfff"/><circle cx="358" cy="113" r="59" fill="#fff3a1"/>
+<path fill="#fff9e9" d="M-22 120q19-50 68-29 54-97 123-20 50-13 81 49ZM344 162q26-36 51-24 52-85 126-15v39Z"/>
+<path fill="#398489" d="M0 264 103 152l136 127 82-71L500 318v152H0Z"/>
+<path fill="#8abf5d" d="M0 240Q96 316 248 291T500 239v231H0Z"/>
+<path fill="#d7ed87" d="M0 363Q234 251 500 369v101H0Z"/>
+<path fill="#fff6cc" d="M209 470q155-44 57-90t13-81Q253 318 308 353t37 117Z"/>
+<path d="M60 332V210l58-50 63 50v122Z" fill="#fff3d4"/><path fill="${orange}" d="M39 229l79-83 81 83Z"/><path d="M101 332v-55q20-20 38 0v55Z" fill="#23524b"/>
+${[384,432,336].map((x,i)=>`<path fill="#23524b" d="M${x} ${193+i*39}l-39 126h78Z"/>`).join('')}
+${Array.from({length:23},(_,i)=>`<circle cx="${(i*83)%500}" cy="${374+i*29%96}" r="5" fill="${i%3?'#ff9560':'#fff'}"/>`).join('')}</svg>`;
+let m=scene(1,'操作跟焦','听见了？<br>点这里，录下来。',`<div id="window" class="abs box"><div class="abs" style="width:202px;top:24px;left:117px">${bird()}</div><div class="abs" style="top:239px;width:100%;text-align:center"><b style="font-size:30px">听声找鸟</b><p style="margin:9px auto;color:#57746c;font-size:19px">把手机朝向声音传来的地方</p></div><div id="listen" class="abs">${waves}<span>开始聆听</span></div></div><svg class="abs" id="cursor" width="55" height="64" viewBox="0 0 55 64"><path d="M4 4l44 25-19 5 13 21-11 5-12-22L6 51Z" fill="#171e20" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><div id="ring" class="abs"></div>`)
+m('#cursor',{x:141,y:84},{x:0,y:0},0,.92,'power2.inOut')
+m('#window',{scale:1,y:0},{scale:1.28,y:32},.26,.77,'power2.inOut')
+m('#ring',{scale:.3,opacity:1},{scale:1.9,opacity:0},.98,.6)
+m('#cursor',{scale:1},{scale:.68},.93,.12)
+m('#cursor',{scale:.68},{scale:1},1.05,.25)
+m('#listen',{backgroundColor:ink,color:lime},{backgroundColor:lime,color:ink},1,.24)
+m('.wave i',{scaleY:.6},{scaleY:1.4,stagger:.04,yoyo:true,repeat:5},1.12,.17,'sine.inOut')
+m('#window',{scale:1.28,y:32},{scale:1,y:0},2.44,.86,'power2.inOut')
+m('#cursor',{opacity:1},{opacity:0},2.28,.22)
+m=scene(2,'前后对比','如果给回忆<br><strong>上点颜色呢？</strong>',`<div id="photo" class="abs"><div style="filter:grayscale(1);position:absolute;inset:0">${landscape}</div><div id="color">${landscape}</div><div id="split"><b class="center">‹ ›</b></div></div>`,'dark','插画上色示意')
+m('#color',{clipPath:'inset(0 86% 0 0)'},{clipPath:'inset(0 0% 0 0)'},0,2.59,'power2.inOut')
+m('#split',{x:62},{x:464},0,2.59,'power2.inOut')
+m('#split',{opacity:1},{opacity:0},2.11,.34)
+m=scene(3,'手绘圈注','刚才唱歌的，<br>是哪一只？',`<div class="abs box" id="results">${['白头鹎','小麻雀','斑　鸠'].map((n,i)=>`<div class="item">${bird([lime,orange,blue][i],['#62be94','#ffbc58','#a0ddda'][i])}${n}<b>00 : ${[12,23,45][i]}</b></div>`).join('')}</div><svg id="circle" class="abs" viewBox="0 0 200 114"><path d="M166 24C112 1 8 15 9 60S161 118 187 62C209 4 56 15 30 36" fill="none" stroke="${orange}" stroke-width="7" stroke-dasharray="570" stroke-linecap="round"/></svg>`)
+m('#circle path',{strokeDashoffset:570},{strokeDashoffset:0},.48,.91,'power1.inOut')
+m('.item:nth-child(2) svg',{scale:1},{scale:1.22},1.1,.44,'back.out(2)')
+m('.item:nth-child(odd)',{opacity:1},{opacity:.46},.47,.48)
+
+
+m=scene(4,'标题接力','',`<div id="giant" class="abs">${['随手画，','也能','跳舞？'].map((w,i)=>`<div style="color:${i===2?lime:'#fff9e9'}">${[...w].map(l=>`<span>${l}</span>`).join('')}</div>`).join('')}</div><div class="abs" id="bird4">${bird(orange,'#ffbd57')}</div>`,'dark')
+m('#giant div:not(:first-child) span',{y:130},{y:0,stagger:.105},.25,.46)
+m('#bird4',{rotation:-8,y:0},{rotation:8,y:-64,repeat:5,yoyo:true},.5,.42,'sine.inOut')
+m('#bird4 svg',{scaleY:1},{scaleY:.89,yoyo:true,repeat:5,transformOrigin:"50% 100%"},.49,.42,'sine.inOut')
+m=scene(5,'词组高亮','通勤路上，<br>也能听笔记。',`<div class="abs" style="top:329px;left:89px;width:362px;height:294px;border-radius:148px;background:${ink};display:flex;gap:8px;align-items:center;justify-content:center">${Array.from({length:17},(_,i)=>`<div class="freq" style="width:9px;height:${42+(i*51)%130}px;background:${i===8?orange:lime};border-radius:10px"></div>`).join('')}</div><div class="abs" id="subtitle">${['把笔记','变成','一段播客'].map(x=>`<span><i></i>${x}</span>`).join('')}</div>`)
+m('.freq',{scaleY:.42},{scaleY:1.11,stagger:.036,yoyo:true,repeat:3},0,.67,'sine.inOut')
+for(let i=1;i<=3;i++){m('#subtitle span:nth-child('+i+') i',{scaleX:0},{scaleX:1},.24+(i-1)*.83,.22);if(i<3)m('#subtitle span:nth-child('+i+') i',{scaleX:1},{scaleX:0},1+(i-1)*.83,.15)}
+m=scene(6,'数字揭晓','一分钟，听到…',`<div id="digits" class="abs"><div>${[0,1,2,3].map(n=>`<i>${n}</i>`).join('')}</div></div><div id="count">种</div>${[orange,lime,blue].map((c,i)=>`<div class="perch abs" style="left:${36+i*157}px">${bird(c,['#ffc777','#439e7f','#a0ddda'][i],i===1)}</div>`).join('')}<div class="abs" style="height:5px;width:100%;top:802px;background:${ink}"></div>`,'','示例数据')
+for(let i=0;i<3;i++)m('#digits div',{y:-299*i},{y:-299*(i+1)},.38+i*.59,.43,'power2.inOut')
+m('.perch',{scale:0,y:60},{scale:1,y:0,stagger:.59},.4,.45,'back.out(1.6)')
+m=scene(7,'路径传递','从一页笔记，<br>到一段声音。',`<svg class="abs" style="top:400px;left:165px;width:242px;height:300px" viewBox="0 0 242 300"><path d="M0 30H75Q105 30 105 60V232Q105 262 135 262H220" fill="none" stroke="#97ae99" stroke-width="6" stroke-dasharray="6 10"/><path id="wire" d="M0 30H75Q105 30 105 60V232Q105 262 135 262H220" fill="none" stroke="${orange}" stroke-width="11" stroke-linecap="round" stroke-dasharray="435"/></svg>
+<div id="note1" class="node"><svg viewBox="0 0 100 100" stroke="${ink}" stroke-width="5" fill="${blue}" stroke-linecap="round"><rect x="18" y="8" width="64" height="84" rx="9"/><path d="M32 30H65M32 50H65M32 70H52"/></svg>读书笔记</div>
+<div id="note2" class="node"><svg viewBox="0 0 100 100" stroke="${ink}" stroke-width="7" fill="none"><path d="M12 71V49a38 38 0 0 1 76 0v22"/><rect x="9" y="51" width="23" height="36" rx="9" fill="${orange}"/><rect x="68" y="51" width="23" height="36" rx="9" fill="${orange}"/></svg>播客</div>`)
+m('#note1',{rotation:-6,scale:.89},{rotation:0,scale:1},0,.5,'back.out(2)')
+m('#wire',{strokeDashoffset:435},{strokeDashoffset:0},.58,1.39,'power1.inOut')
+m('#note2',{scale:.84,opacity:.5},{scale:1,opacity:1},1.76,.55,'back.out(2.4)')
+m=scene(8,'完成反馈','找到了！<br><strong>第一只小鸟。</strong>',`<div class="abs center" id="award">${bird(orange,'#ffd255')}</div>${Array.from({length:32},(_,i)=>`<div id="p${i}" class="flake" style="background:${[lime,orange,blue,'#fff5dc'][i%4]}"></div>`).join('')}`,'dark','小游戏示意')
+m('#award',{scale:.6,rotation:-13},{scale:1,rotation:0},.16,.72,'back.out(2.4)')
+for(let i=0;i<32;i++){
+const a=i*2.3999,r=158+(i*53%145),x=Math.cos(a)*r,y=-120+Math.sin(a)*r;
+const p='#p'+i,at=.56+(i%5)*.026;
+m(p,{opacity:0,scale:.1},{opacity:1,scale:1},at,.09)
+m(p,{x:0,rotation:0},{x,rotation:360+i*15},at,1.9,'power2.out')
+m(p,{y:0},{y},at,.57,'power2.out')
+m(p,{y},{y:y+485},at+.57,1.25,'power2.in')
+m(p,{opacity:1},{opacity:0},at+1.14,.6)
+}
+// Define the resting state before each delayed entrance, even on a non-linear seek.
+gsap.set('#circle path',{strokeDashoffset:570});
+gsap.set('#giant div:not(:first-child) span',{y:130});
+gsap.set('.perch',{scale:0,y:60});
+gsap.set('#wire',{strokeDashoffset:435});
+gsap.set('#note2',{scale:.84,opacity:.5});
+gsap.set('#award',{scale:.6,rotation:-13});
+gsap.set('.flake',{opacity:0,scale:.1});
+tl.to({},{duration:28},0);
+</script></html>

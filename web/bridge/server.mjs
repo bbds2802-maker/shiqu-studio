@@ -54,7 +54,9 @@ const CREATOR_NAME = process.env.CREATOR_NAME || process.env.NEXT_PUBLIC_CREATOR
 const COVER_SKILL_NAME = process.env.COVER_SKILL_NAME || "artifact-template-creator";
 
 const codexHome = process.env.CODEX_HOME || join(homedir(), ".codex");
-const codex = new Codex();
+const codex = new Codex({
+  codexPathOverride: process.env.WORKBENCH_CODEX_PATH || undefined,
+});
 let activeThread = null;
 let turnInProgress = false;
 

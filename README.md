@@ -1,6 +1,18 @@
-# Codex Creator Workbench
+# 拾趣 · AI 生活发现工作台
 
-[![CI](https://github.com/aaaaaaa-feng/codex-creator-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/aaaaaaa-feng/codex-creator-workbench/actions/workflows/ci.yml)
+基于 [Codex Creator Workbench](https://github.com/aaaaaaa-feng/codex-creator-workbench) 开发。
+
+[拾趣视频工作台](docs/拾趣使用说明.md) 已接入 Notion 选题、参考片学习、原创分镜与本机录屏制片。双击「启动拾趣.command」打开，原有图文创作入口保持不变。
+
+### 样片与工程
+
+- [《半岛环线》13 秒预演](examples/半岛环线/半岛环线-出镜预演.mp4) · [出镜提词单](examples/半岛环线/提词单.txt) · [动画工程与替换真人脚本](examples/半岛环线)。赛道为原创动画预演，正式发布前请换入实玩录屏。
+- [涂鸦接星星](examples/涂鸦接星星) · [拾趣动效选集](examples/拾趣动效选集) · [产品方案、参考片拆解、模板与拍摄稿](examples/AI生活发现工作台)
+- [国内 AI 博主拆解](docs/国内AI博主榜首拆解.md) · [海外 AI 博主拆解](docs/AI博主榜首短视频拆解.md)
+
+示例为导出快照。换机后请按使用说明重新安装本地依赖和连接 Notion。工作台不会自动加载示例中的私人项目数据。原作者代码和各项第三方资源的许可见相应目录。
+
+[![CI](https://github.com/bbds2802-maker/shiqu-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/bbds2802-maker/shiqu-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563eb.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.13-339933.svg)](https://nodejs.org/)
 

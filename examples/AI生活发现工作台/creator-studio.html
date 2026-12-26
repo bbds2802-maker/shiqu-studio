@@ -1,0 +1,145 @@
+<div id="creator-desk" lang="zh-CN" aria-label="自媒体工作台概念演示">
+  <header><b><i data-lucide="layers" aria-hidden="true"></i> 一人编辑部</b><span>小红书图文　/　模拟演示</span></header>
+  <div class="shell">
+    <nav aria-label="工作台功能"></nav>
+    <section aria-live="polite"></section>
+  </div>
+</div>
+<style>
+#creator-desk{--paper:light-dark(#fff,#1c1e23);--side:light-dark(#f6f7f9,#24262d);--ink:light-dark(#202428,#f4f4f6);--dim:light-dark(#626a75,#abb0bc);--line:light-dark(#e4e6eb,#373a43);--hot:light-dark(#4140bc,#b6b6ff);--wash:light-dark(#efefff,#313151);--round:12px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#creator-desk *{box-sizing:border-box}
+#creator-desk header,#creator-desk .row,#creator-desk header b,#creator-desk nav button,#creator-desk .foot{display:flex;align-items:center;gap:10px}
+#creator-desk header{padding:15px 90px 15px 19px;flex-wrap:wrap;gap:6px 25px;border-bottom:1px solid var(--line)}
+#creator-desk header b{font-size:16px}
+#creator-desk header svg{color:var(--hot)}
+#creator-desk .shell{display:grid;grid-template-columns:155px minmax(0,1fr);min-height:435px}
+#creator-desk nav{padding:18px 10px;background:var(--side);border-right:1px solid var(--line)}
+#creator-desk button,#creator-desk select,#creator-desk input{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 13px;max-width:100%}
+#creator-desk button:hover{border-color:var(--hot)}
+#creator-desk nav button{background:transparent;display:flex;border:none;margin-bottom:4px;padding:11px 12px;width:100%;color:var(--dim)}
+#creator-desk nav button:hover{color:var(--ink)}
+#creator-desk nav button[aria-pressed=true]{background:var(--wash);color:var(--hot);font-weight:650}
+#creator-desk nav button:nth-child(5){margin-top:32px}
+#creator-desk section{padding:24px;min-width:0}
+#creator-desk h2{font-size:21px;font-weight:650;letter-spacing:-.5px;margin:0 0 5px}
+#creator-desk h3{font-size:16px;margin:0;line-height:1.5}
+#creator-desk header span,#creator-desk small,#creator-desk .sub{color:var(--dim);font-size:12px}
+#creator-desk .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,31%);gap:23px;margin-top:18px}
+#creator-desk .list{display:grid;gap:9px;align-content:start}
+#creator-desk button.topic{text-align:left;padding:12px 14px;display:grid;gap:4px;border-radius:var(--round);width:100%}
+#creator-desk .topic[aria-pressed=true]{background:var(--wash);border-color:var(--hot)}
+#creator-desk .tag{color:var(--hot);font-size:12px;font-weight:600}
+#creator-desk .title{font-size:15px;font-weight:650}
+#creator-desk .art{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;background:var(--cover);aspect-ratio:3/4;overflow:hidden;container-type:inline-size;padding:9%;border-radius:var(--round);color:#171822;max-width:232px;margin:auto}
+#creator-desk .art strong{font-size:14cqw;font-weight:900;line-height:1.14;letter-spacing:-.05em;white-space:pre-line}
+#creator-desk .art em{font:750 5cqw/1.2 ui-monospace,monospace;letter-spacing:.06em}
+#creator-desk .print{height:37%;display:flex;align-items:center;justify-content:center}
+#creator-desk .art svg{height:100%;width:100%}
+#creator-desk .caption{font-size:12px;color:var(--dim);text-align:center;margin-top:8px}
+#creator-desk .row,#creator-desk .foot{flex-wrap:wrap;justify-content:space-between}
+#creator-desk .foot{border-top:1px solid var(--line);padding-top:15px;margin-top:19px}
+#creator-desk button.main{background:var(--hot);border-color:var(--hot);font-weight:600;color:var(--paper)}
+#creator-desk button.main:hover{opacity:.9}
+#creator-desk .line{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+#creator-desk .line:last-child{border:0}
+#creator-desk .line span{display:block;color:var(--dim);font-size:13px;margin-top:3px}
+#creator-desk .line b{font-weight:600}
+#creator-desk .line input{width:19px;height:19px;accent-color:var(--hot);flex-shrink:0}
+#creator-desk .field{width:100%;cursor:text;padding:10px;margin:5px 0}
+#creator-desk .block{background:var(--side);border-radius:var(--round);padding:15px;line-height:1.8;white-space:pre-line}
+#creator-desk .num{font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#creator-desk .inline{display:flex;gap:6px;flex-wrap:wrap}
+#creator-desk .inline button[aria-pressed=true]{background:var(--wash);color:var(--hot);border-color:var(--hot)}
+@media(max-width:800px){
+#creator-desk .shell{display:block}
+#creator-desk nav{display:grid;grid-template-columns:repeat(3,1fr);padding:6px;gap:3px;border:0}
+#creator-desk nav button,#creator-desk nav button:nth-child(5){margin:0;font-size:13px;justify-content:center;padding:10px 3px;gap:6px}
+#creator-desk section{padding:17px}
+}
+@media(max-width:540px){
+#creator-desk .split{grid-template-columns:1fr;gap:15px}
+#creator-desk .art{max-width:162px}
+#creator-desk header{padding:12px 62px 12px 14px}
+#creator-desk nav button svg{display:none}
+#creator-desk .foot button{width:100%}
+#creator-desk select,#creator-desk .field{font-size:16px}
+#creator-desk button{min-height:44px}
+}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('creator-desk'),nav=root.querySelector('nav'),view=root.querySelector('section')
+const tabs=['今日选题','图文审稿','发布排期','数据复盘','账号素材','自动化规则']
+const icons=['inbox','panels-top-left','calendar-days','chart-no-axes-combined','folder','sliders-horizontal']
+const topics=[
+['读者提问','封面改了三版，缩小一看就知道选哪张','可用素材 · 三版设计稿','封面改三版|怎么选？','#d3f777','把三版封面缩到双列信息流大小，先藏起正文。只看两秒，哪一张还能读出标题？','三版同尺寸排列｜圈出难读的字｜留一张发布前检查表','缩略图对比','能不能放个字号对照表？','同一张封面，三种字号实测'],
+['旧稿延伸','一个 IP 做六张图，怎么让角色不变脸？','可用素材 · IP 设定图和动作库','同一个 IP|六种动作','#ffbb94','先固定脸型、发色和标志配饰，再把动作单独列出来。六张图一起看，变化最大的地方就很容易找。','角色正面设定｜六个动作并排｜逐页检查配饰','角色一致性','侧脸的发型怎么固定？','给 IP 画一张正侧背参考图'],
+['项目记录','一条笔记从想法到发布，哪些步骤能自动做？','待补素材 · 工作台录屏','笔记交给 AI|哪步我来？','#b8bdff','我会把整理素材、拆页和导出交给工具。亲身经历、关键观点和最终发布，留给自己确认。','素材收件箱｜图文审稿页｜发布前确认清单','创作流程','手机随手记的点子怎么进工作台？','手机灵感如何变成一张选题卡']
+]
+const rules=[['每天 08:30 整理灵感','合并授权订阅、收藏和评论，剔除重复内容'],['选题通过后生成初稿','套用账号口吻，匹配素材，标出待核实内容'],['文案确认后生成图卡','沿用 IP 参考和 3:4 模板，超过预算暂停'],['发布前 30 分钟提醒','缺素材、重复排期或账号异常时停止'],['发布 72 小时后复盘','有授权就同步数据，否则提醒导入报表']]
+const defaults=()=>({page:0,id:0,alt:false,titles:topics.map(t=>t[1]),time:'20:30',slot:'明天',done:false,enabled:[true,true,true,true,true],saved:[]})
+let s=defaults()
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function restore(x){
+const a=x?.privateContent
+if(a&&Number.isInteger(a.page)&&tabs[a.page]&&Number.isInteger(a.id)&&topics[a.id]&&Array.isArray(a.titles)&&a.titles.length===3&&Array.isArray(a.enabled)&&a.enabled.length===5&&Array.isArray(a.saved))s={...defaults(),...a}
+}
+restore(window.openai?.widgetState)
+function persist(){window.openai?.setWidgetState?.({modelContent:{section:tabs[s.page],topic:topics[s.id][1],automaticSteps:rules.filter((r,i)=>s.enabled[i]).map(r=>r[0])},privateContent:s})?.catch(()=>{})}
+const line=(a,b,c='')=>'<div class="line"><div><b>'+a+'</b><span>'+b+'</span></div>'+c+'</div>'
+const foot=(label,button,p)=>'<div class="foot"><small>'+label+'</small><button class="main" data-act="'+p+'">'+button+' →</button></div>'
+function art(t){
+const shapes=['<g fill="#fff" stroke="currentColor" stroke-width="4"><rect x="16" y="11" width="57" height="77" rx="3" transform="rotate(-12 44 49)"/><rect x="103" y="11" width="57" height="77" rx="3" transform="rotate(12 131 49)"/><rect x="58" y="5" width="62" height="84" rx="3"/></g><path d="M67 19h44M67 29h32" stroke="currentColor" stroke-width="5"/><circle cx="89" cy="57" r="16" fill="currentColor"/><path d="M81 57l6 6 10-12" fill="none" stroke="#fff" stroke-width="4"/>','<path d="M47 37L42 6 73 20Q90 15 107 20L138 6 133 37Q159 88 90 88T47 37" fill="#fff" stroke="currentColor" stroke-width="5"/><path d="M71 42v12m38-12v12M81 65q9 12 18 0" fill="none" stroke="currentColor" stroke-width="6"/>','<path d="M12 49H163m-21-22 21 22-21 22" stroke="currentColor" stroke-width="6" fill="none"/><rect x="8" y="25" width="42" height="48" fill="#fff" stroke="currentColor" stroke-width="5"/><circle cx="94" cy="49" r="24" fill="currentColor"/><path d="M82 48l9 9 15-18" fill="none" stroke="#fff" stroke-width="5"/>']
+return '<div><div class="art" style="--cover:'+(s.alt?'#fee787':t[4])+'"><em>STUDIO NOTES / 0'+(s.id+1)+'</em><strong>'+(s.alt?t[7]+'<br>怎么做？':t[3].replace('|','<br>'))+'</strong><div class="print"><svg aria-hidden="true" viewBox="0 0 180 100">'+shapes[s.id]+'</svg></div><em>DESIGN　×　AI</em></div><div class="caption">封面 '+(s.alt?'B':'A')+'　·　3:4</div></div>'
+}
+function draw(){
+const t=topics[s.id],title=esc(s.titles[s.id])
+nav.innerHTML=tabs.map((n,i)=>'<button data-act="'+i+'" aria-pressed="'+(s.page===i)+'"><i data-lucide="'+icons[i]+'" aria-hidden="true"></i>'+n+'</button>').join('')
+let html=''
+const heading=(a,b)=>'<h2>'+a+'</h2><div class="sub">'+b+'</div>'
+if(s.page===0){
+html=heading('今天，写哪一篇？','从读者问题、旧稿和项目记录里选出 3 个方向 · 示例素材')+'<div class="split"><div class="list">'+topics.map((x,i)=>'<button class="topic" data-topic="'+i+'" aria-pressed="'+(i===s.id)+'"><span class="tag">'+(i===s.id?'✓ ':'')+x[0]+'</span><span class="title">'+x[1]+'</span><small>'+x[2]+'</small></button>').join('')+'</div>'+art(t)+'</div>'+foot('选题确认后，匹配旧稿和图片素材','查看这篇的图文草稿',1)
+}
+if(s.page===1){
+html=heading('图文审稿','小红书 · 1 张封面 + 3 张内页 · 示意稿')+'<div class="split"><div class="list"><label>笔记标题<input class="field" maxlength="60" value="'+title+'" data-field="title"></label><div class="block">'+t[5]+'</div><div class="sub">内页分镜</div>'+t[6].split('｜').map((p,i)=>'<div>0'+(i+2)+'　'+p+'</div>').join('')+'<div class="inline"><button data-act="a" aria-pressed="'+(!s.alt)+'">封面 A</button><button data-act="b" aria-pressed="'+s.alt+'">封面 B</button></div></div>'+art(t)+'</div>'+foot('正文、图卡分开修改，保留已确认版本','确认稿件，查看排期',2)
+}
+if(s.page===2){
+html=heading('确认发布时间','小红书 · 手动发布 · 演示不会连接账号')+'<div class="split"><div class="list"><h3>'+title+'</h3>'+line('发布包','标题、正文、话题、按顺序命名的 4 张图')+line('发布前检查',s.id===2?'缺少录屏，须补齐后再发布':'核对事实、图片授权和最终预览')+'<div class="inline"><select aria-label="排期日期" data-field="slot">'+['今天','明天','后天'].map(x=>'<option '+(x===s.slot?'selected':'')+'>'+x+'</option>').join('')+'</select><input aria-label="排期时间" type="time" data-field="time" value="'+esc(s.time)+'"></div><span class="tag">'+(s.done?'已模拟排期 · '+esc(s.slot)+' '+esc(s.time):'尚未排期')+'</span></div>'+art(t)+'</div>'+foot('未接入平台时，到点提醒并交付素材包',s.done?'预览 72 小时复盘':'模拟加入日历',s.done?3:'plan')
+}
+if(s.page===3){
+const d=[[3200,192,4],[2100,147,5],[4500,135,4]][s.id],rate=d[1]/d[0]*100
+html=heading('发布后 72 小时','模拟数据 · '+title)+line('阅读量','同一平台，同一观察时长','<b class="num">'+d[0].toLocaleString()+'</b>')+line('收藏率',d[1]+' 次收藏 ÷ '+d[0]+' 次阅读，近 10 篇同类中位数 '+d[2]+'%','<b class="num">'+rate+'%</b>')+line('读者追问','“'+t[8]+'”')+'<div class="block">下篇选题　<b>'+t[9]+'</b><br>保留同一主题，下一篇只改首图，观察收藏率变化。</div>'+foot('已加入选题库 '+s.saved.length+' 条',s.saved.includes(s.id)?'回到今日选题':'收下这个选题',s.saved.includes(s.id)?0:'save')
+}
+if(s.page===4){
+html=heading('账号与素材库','按账号分开保存，跨平台共用原始素材')+line('账号定位','设计师的 AI 工作流 · 给独立创作者看的实操教程')+line('写作偏好','先展示结果，再拆步骤。没有亲测记录时，标记待补。')+line('视觉规范','固定 IP 参考、字体、配色、角标和图卡安全区')+line('素材来源','项目截图、授权图片、历史稿件 · 记录出处和使用范围')+line('后续选题',s.saved.map(i=>topics[i]?.[9]).join('、')||'复盘时收下的读者问题会留在这里')+foot('只把确认过的改动记入偏好','查看自动化规则',5)
+}
+if(s.page===5){
+html=heading('哪些事交给工作台？','规则演示 · 关掉的步骤改为手动触发')+rules.map((r,i)=>'<label class="line"><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div><input type="checkbox" role="switch" data-rule="'+i+'" '+(s.enabled[i]?'checked':'')+'></label>').join('')+foot('已开启 '+s.enabled.filter(Boolean).length+' 项 · 选题、定稿和发布由你确认','回到今日选题',0)
+}
+view.innerHTML=html
+globalThis.lucide?.createIcons({attrs:{width:16,height:16}})
+}
+root.addEventListener('click',e=>{
+const b=e.target.closest('button')
+if(!b)return
+const a=b.dataset.act
+if(b.dataset.topic!==undefined){const id=Number(b.dataset.topic);if(id!==s.id){s.id=id;s.alt=false;s.done=false}}
+else if(a==='a'||a==='b'){s.alt=a==='b';s.done=false}
+else if(a==='plan'){s.done=true}
+else if(a==='save'){if(!s.saved.includes(s.id))s.saved.push(s.id);s.page=4}
+else s.page=Number(a)
+draw();persist()
+})
+root.addEventListener('input',e=>{if(e.target.dataset.field==='title'){s.titles[s.id]=e.target.value;s.done=false;persist()}})
+root.addEventListener('change',e=>{
+const d=e.target.dataset
+if(d.rule!==undefined)s.enabled[Number(d.rule)]=e.target.checked
+else if(d.field==='slot'||d.field==='time'){s[d.field]=e.target.value||'20:30';s.done=false}
+else return
+draw();persist()
+})
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState){restore(e.detail.globals.widgetState);draw()}})
+draw()
+if(globalThis.Tweak){const appearance={round:12};const tweak=new Tweak({container:root,onChange:()=>root.style.setProperty('--round',appearance.round+'px')});tweak.addSlider(appearance,'round',{min:0,max:22,step:2,label:'图卡圆角',unit:'px'})}
+})()
+</script>

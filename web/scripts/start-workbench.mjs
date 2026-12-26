@@ -30,11 +30,11 @@ function stopAll(exitCode = 0) {
 
 async function openWhenReady() {
   if (process.env.WORKBENCH_OPEN !== "1") return;
+  const url = "http://localhost:3000/";
   for (let attempt = 0; attempt < 80; attempt += 1) {
     try {
-      const response = await fetch("http://127.0.0.1:3000/");
+      const response = await fetch(url);
       if (response.ok) {
-        const url = "http://localhost:3000/";
         const [command, args] =
           process.platform === "darwin"
             ? ["open", ["-a", "Google Chrome", url]]

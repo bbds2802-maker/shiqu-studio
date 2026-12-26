@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN" data-om-signature="off"><head><meta charset="utf-8"><title>半岛环线 · 这是小红书？</title>
+<style id="om-fonts">
+@font-face{font-family:SC;src:url(assets/fonts/NotoSansSC-900.woff);font-weight:900}
+@font-face{font-family:SC;src:url(assets/fonts/NotoSansSC-500.woff);font-weight:500}
+</style>
+<style>*{margin:0}body{overflow:hidden;background:#12212f}canvas{display:block;width:100%;height:100%;object-fit:contain}#film{width:100vw;height:100vh}</style>
+<script src="vendor/gsap.min.js"></script><script src="vendor/three.min.js"></script><script src="road.js"></script></head>
+<body><div id="film" data-composition-id="film" data-width="720" data-height="1280" data-duration="13" data-fps="30" data-om-signature="off"><canvas id="screen" data-om-id="chase" width="720" height="1280"></canvas></div>
+<script src="cut.js"></script>
+<script>
+const now={t:0},tl=gsap.timeline({paused:true});
+tl.fromTo(now,{t:0},{t:13,duration:13,ease:'none',onUpdate:()=>draw(now.t)},0);
+[0,1.5,3.7,5.5,8.5,10.3].forEach((t,i)=>tl.addLabel('scene:s'+i,t))
+window.__timelines=window.__timelines||{};window.__timelines.film=tl;
+draw(0);Promise.all([document.fonts.load("900 36px SC"),document.fonts.load("500 24px SC")]).then(()=>draw(now.t))
+</script></body></html>
