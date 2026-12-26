@@ -1,3 +1,5 @@
+import { registerQuotaGuard, quotaMessage } from "./quota.mjs";
+import { quickActions } from "./quick-actions.mjs";
 import { tactic } from "./leaders.mjs";
 import { projects } from "./projects.mjs";
 import { notionRoutes } from "./notion.mjs";
@@ -14,6 +16,7 @@ import {
   statSync,
   createWriteStream,
 } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
 import { pipeline } from "node:stream/promises";
 import { randomUUID, createHash } from "node:crypto";
 import { join, resolve } from "node:path";
@@ -42,7 +45,17 @@ const save = () => {
   writeFileSync(path + ".new", JSON.stringify(state), { mode: 0o600 });
   renameSync(path + ".new", path);
 };
+registerQuotaGuard(scratch, state, save);
 const project = projects(root, state, save);
+async function readVideo(url, progress) {
+  const temp = await mkdtemp(join(root, "post-"));
+  try {
+    return await analyze({ url }, temp, progress);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+}
+const quick = quickActions(state, save, scratch, undefined, readVideo);
 const sync = notionRoutes(state, save, scratch);
 const trim = (x, n = 3000) =>
   String(x ?? "")
@@ -142,6 +155,12 @@ for (const j of state.jobs) {
   if (["active", "queued"].includes(j.status)) enqueue(j);
 }
 const allowed = new Set([
+  "record.mjs",
+  "quick.mjs",
+  "quick.css",
+  "coal.mjs",
+  "coal-picker.mjs",
+  "coal-picker.css",
   "materials.mjs",
   "artwork.mjs",
   "motion-assets.mjs",
@@ -242,8 +261,19 @@ const modelError =
   "Codex 未能完成，请确认登录、网络和模型权限后重试。原始素材已保留。";
 async function action(route, data) {
   const j = get(data.id);
+  if (route === "resumeAI" && data.confirm === true) {
+    state.writingLimited = false;
+    save();
+    return {};
+  }
+  if (
+    state.writingLimited &&
+    ["style", "draft", "attention", "deep", "sync"].includes(route)
+  )
+    throw Error(quotaMessage);
   if (route === "sync") return sync(data);
-  const response = await project.action(route, data);
+  const response =
+    (await quick(route, data)) || (await project.action(route, data));
   if (response) return response;
   if (route === "draft") {
     if (data.site && !safeLogUrl(data.site))
@@ -328,7 +358,7 @@ async function action(route, data) {
         "请选择 1–6 条已完成的参考片。",
       );
     const result = await generate(route, { jobs, data }, scratch).catch(() => {
-      throw Error(modelError);
+      throw Error(state.writingLimited ? quotaMessage : modelError);
     });
     return { result };
   }
@@ -425,8 +455,8 @@ async function action(route, data) {
           });
       }
     } catch {
-      j.aiError = modelError;
-      throw Error(modelError);
+      j.aiError = state.writingLimited ? quotaMessage : modelError;
+      throw Error(state.writingLimited ? quotaMessage : modelError);
     } finally {
       j.thinking = false;
       save();
@@ -445,7 +475,7 @@ const app = createServer(async (req, res) => {
   res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.higgsfield.ai https://static-public-media.higgsfield.ai https://d29nkk4626dxhc.cloudfront.net; media-src 'self' https://cdn.higgsfield.ai https://static-public-media.higgsfield.ai https://d29nkk4626dxhc.cloudfront.net; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.higgsfield.ai https://static-public-media.higgsfield.ai https://d29nkk4626dxhc.cloudfront.net; media-src 'self' blob: https://cdn.higgsfield.ai https://static-public-media.higgsfield.ai https://d29nkk4626dxhc.cloudfront.net; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
   );
   try {
     guard(req.headers.host === host, "仅限本机访问");
@@ -454,6 +484,13 @@ const app = createServer(async (req, res) => {
     if (req.method === "GET") {
       if (route === "health")
         return json({ ok: true, service: "shiqu", pid: process.pid });
+      if (route === "actor.js")
+        return serve(
+          req,
+          res,
+          join(studio, "coal-vendor", "actor.js"),
+          "text/javascript",
+        );
       if (route === "lottie.min.js")
         return serve(
           req,
@@ -468,6 +505,12 @@ const app = createServer(async (req, res) => {
           res,
           join(studio, name),
           {
+            "record.mjs": "text/javascript",
+            "quick.mjs": "text/javascript",
+            "quick.css": "text/css",
+            "coal.mjs": "text/javascript",
+            "coal-picker.mjs": "text/javascript",
+            "coal-picker.css": "text/css",
             "index.html": "text/html",
             "app.js": "text/javascript",
             "flow.js": "text/javascript",

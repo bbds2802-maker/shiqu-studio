@@ -1,3 +1,4 @@
+import { quickPage, startQuick } from "./quick.mjs";
 import { motionPage, startGallery } from "./motion-ui.mjs";
 import { materialPage, startMaterials } from "./materials.mjs";
 import {
@@ -167,7 +168,7 @@ async function refresh(full = true) {
   }
   if (
     db.notion.progress ||
-    db.renders.some((r) => r.status === "active") ||
+    (page !== "quick" && db.renders.some((r) => r.status === "active")) ||
     db.jobs.some((j) => wait(j) || j.thinking)
   )
     timer = setTimeout(() => refresh(false).catch(fail), 1800);
@@ -214,6 +215,7 @@ const nav = [
   ["home", "学习模式", "library"],
   ["ideas", "创作模式", "wand-sparkles"],
   ["make", "制作模式", "clapperboard"],
+  ["quick", "小煤球制片", "sparkles"],
 ];
 const products = () =>
   db.jobs.flatMap((j) =>
@@ -242,7 +244,7 @@ const art = `<svg class="illustration" viewBox="0 0 320 218" fill="none" aria-hi
  <path d="M36 54q0 22-18 24 18 1 18 24 3-23 19-24-16-2-19-24zM279 116q0 15-12 17 12 2 12 17 3-15 15-17-12-2-15-17z" fill="#ffe362"/>
  <path d="M114 12l2 9M88 17l7 7m42-11-4 8M53 172l-10 8m19 2-5 10"/></g></svg>`;
 function home() {
-  return `<div class="heading"><div><h1>视频收件箱</h1><p>发现让生活更好玩的 AI 应用、小游戏和小工具。</p></div>${btn("demo", "查看示例", "square-play")}</div>
+  return `<div class="heading"><div><h1>视频收件箱</h1><p>发现让生活更好玩的 AI 应用、小游戏和小工具。</p></div><div class="flex">${btn("demo", "查看示例", "square-play")}${btn("nav:quick", "小煤球制片", "sparkles", "primary")}</div></div>
  <div class="hero"><div class="entry"><h2>今天发现了什么好玩的？</h2><div class="box"><textarea aria-label="视频链接" id="urls" placeholder="粘贴一条或多条视频链接，也可以直接粘贴分享文案…" rows="3">${esc(sessionStorage.getItem("pending") || "")}</textarea><div class="flex spread">${btn("upload", "上传视频", "upload", "ghost")}${btn("submit", "开始拆解", "arrow-right", "primary reverse")}</div></div></div>${art}</div>
  <label class="auto"><input id="autoDeep" type="checkbox" ${(localStorage.getItem("autoDeep") ?? sessionStorage.getItem("autoDeep")) !== "0" ? "checked" : ""}> 自动拆解钩子、节奏和产品，核对官网</label><p class="hint">勾选时会把抽帧、文字和口播交给 Codex，检索公开产品信息并使用账号额度。关闭后只在本机处理。</p>
  <div class="hint">${icon("file-video", 15)} 支持拖入 MP4、MOV、WebM · 单条 ≤ 10 分钟 / 300 MB · 仅导入你有权处理的素材</div>
@@ -316,7 +318,7 @@ function detail() {
     r = j?.result;
   if (!r)
     return `${btn("nav:home", "视频收件箱", "arrow-left", "ghost")}${empty("这条视频还没有可用结果", esc(j?.progress))}`;
-  return `<div class="flex spread">${btn("nav:home", "视频收件箱", "arrow-left", "ghost")}<div class="flex">${btn("export", "导出拆解", "download")}${r.duration ? btn("deep", j.thinking ? "正在读片…" : "Codex 深度拆解", "sparkles", "primary", j.thinking ? "disabled" : "") : ""}</div></div>
+  return `<div class="flex spread">${btn("nav:home", "视频收件箱", "arrow-left", "ghost")}<div class="flex">${btn("nav:quick:job-" + j.id, "用小煤球写稿", "sparkles", "soft")}${btn("export", "导出拆解", "download")}${r.duration ? btn("deep", j.thinking ? "正在读片…" : "Codex 深度拆解", "sparkles", "primary", j.thinking ? "disabled" : "") : ""}</div></div>
  <h1 class="workTitle">${esc(j.title)}</h1><p>${j.demo ? "演示片 · 虚构产品和网址，不代表真实推荐" : ext(j.url, "原视频") || "本地上传"} ${r.duration ? tm(r.duration) + " " + r.frames.length + " 个采样画面 " + r.cuts.length + " 处疑似切镜" : "仅取得简介，补传后可看完整音画"}</p>
  ${j.aiError ? `<p class="warn">${esc(j.aiError)}</p>` : ""}
  ${r.warnings.length ? `<div class="flex"><p class="warn">${esc(r.warnings.join(" "))}</p>${btn("retry:" + id, "重新分析")}</div>` : ""}
@@ -505,7 +507,7 @@ function style() {
  <div class="panel pad"><h3>我的模板</h3>${db.templates.map((v, i) => `<div class="line"><h3>${esc(v.name)}</h3><p>${date(v.created)} · ${v.ids.length} 条参考</p>${info("开场", v.opening)}<div class="flex">${btn("template:" + i, "查看与修改", "pencil-ruler")}${selectedStyle()?.id === v.id ? `<span class="tag">新稿默认</span>` : btn("pin:" + v.id, "设为默认", "heart")}${btn("use:" + i, "使用模板", "clapperboard", "soft")}${cl("remove:templates:" + v.id, "trash-2", "移除")}</div></div>`).join("") || empty("没有保存的模板", "选择样本，先生成候选规则，再确认保存。")}</div></div>`;
 }
 function drafts() {
-  return `<div class="heading"><div><h1>拍摄稿</h1><p>让观众看到一个具体的生活瞬间。</p></div>${btn("draft", "新建拍摄稿", "plus", "primary")}</div><div class="panel pad">${db.drafts.map((v, i) => `<div class="line"><div class="flex spread"><h3>${esc(v.name)}</h3><small>${date(v.created)}</small></div><p>${esc(v.openingA)}</p><div class="flex">${btn("change:" + v.id, "编辑分镜", "film")}${btn("make:" + v.id, "去制作", "clapperboard", "primary")}${btn("download:" + i, "导出 Markdown", "download")}${cl("remove:drafts:" + v.id, "trash-2", "移除")}</div></div>`).join("") || empty("暂无拍摄稿", "从产品线索创建，或者直接输入你想介绍的小工具。")}</div>`;
+  return `<div class="heading"><div><h1>拍摄稿</h1><p>让观众看到一个具体的生活瞬间。</p></div>${btn("draft", "新建拍摄稿", "plus", "primary")}</div><div class="panel pad">${db.drafts.map((v, i) => `<div class="line"><div class="flex spread"><h3>${esc(v.name)}</h3><small>${date(v.created)}</small></div><p>${esc(v.openingA)}</p><div class="flex">${btn("change:" + v.id, "编辑分镜", "film")}${btn("nav:quick:" + v.id, "小煤球制片", "sparkles", "soft")}${btn("make:" + v.id, "去制作", "clapperboard", "primary")}${btn("download:" + i, "导出 Markdown", "download")}${cl("remove:drafts:" + v.id, "trash-2", "移除")}</div></div>`).join("") || empty("暂无拍摄稿", "从产品线索创建，或者直接输入你想介绍的小工具。")}</div>`;
 }
 let dispose;
 function render() {
@@ -523,10 +525,13 @@ function render() {
       detail,
       ideas,
       make: production,
+      quick: () => quickPage(db, id, esc, outputs),
       motion: () => motionPage(db, id, esc),
       materials: () => materialPage(db, id, esc),
     }[page]();
   const ctx = { db, id, go, api, refresh, fail, toast };
+  if (page === "quick")
+    dispose = startQuick({ ...ctx, esc, outputs, read: () => db });
   if (page === "motion") dispose = startGallery(ctx);
   if (page === "materials") dispose = startMaterials(ctx);
 }
@@ -726,9 +731,21 @@ async function action(str) {
   if (a === "nav") return go(k, v);
   if (a === "open")
     return !row?.result ? toast(row?.progress || "等待分析") : go("detail", k);
+  if (a === "resumeAI") {
+    await api("resumeAI", { confirm: true });
+    close();
+    await refresh();
+    return toast("已允许后续 AI 任务，本次未发起写稿。");
+  }
   if (a === "settings")
     return popup(
       head("本机与隐私") +
+        (db.writingLimited
+          ? info(
+              "AI 请求已暂停",
+              "上次请求遇到额度或频率限制。确认额度已恢复后再启用。",
+            ) + btn("resumeAI", "额度已恢复，允许后续 AI 请求", "", "soft")
+          : "") +
         info(
           "本机分析",
           "口播转写 " +
@@ -1081,6 +1098,7 @@ if (
     "drafts",
     "ideas",
     "make",
+    "quick",
     "motion",
     "materials",
   ].includes(landing)
@@ -1091,6 +1109,7 @@ if (
 refresh()
   .then(() => {
     if (
+      !db.writingLimited &&
       db.notion.auto &&
       !db.notion.progress &&
       Date.now() - (db.notion.attempt || db.notion.last || 0) > 21600000
@@ -1110,6 +1129,7 @@ window.addEventListener("hashchange", () => {
       "drafts",
       "ideas",
       "make",
+      "quick",
       "motion",
       "materials",
     ].includes(p)

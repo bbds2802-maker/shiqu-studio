@@ -99,7 +99,7 @@ function ideaCard(i) {
  <h3>${esc(t?.title || i.body.slice(0, 80))}</h3>
  ${t ? `<blockquote>${esc(t.hook)}</blockquote><p>${esc(t.angle)}</p>${info("怎么拍", t.visual)}${info("拍前确认", t.check)}` : ""}
  <details><summary>原笔记与链接</summary><p>${esc(i.body)}</p><div class="flex">${ext(i.page, "Notion 原页")}${i.links.map((url, j) => ext(url, "来源 " + (j + 1))).join("")}</div></details>
- <div class="flex">${t ? btn("fromIdea:" + i.key, "用我的风格写稿", "clapperboard", "primary") : ""}${btn("expand:" + i.key, t ? "重新拆题" : "拆成选题", "sparkles", t ? "ghost" : "soft", db.notion.progress ? "disabled" : "")}</div></article>`;
+ <div class="flex">${btn("nav:quick:idea-" + i.key, "小煤球制片", "sparkles", "soft")}${t ? btn("fromIdea:" + i.key, "用我的风格写稿", "clapperboard", "primary") : ""}${btn("expand:" + i.key, t ? "重新拆题" : "拆成选题", "sparkles", t ? "ghost" : "soft", db.notion.progress ? "disabled" : "")}</div></article>`;
 }
 function ideas() {
   const n = db.notion,
@@ -308,7 +308,7 @@ function production() {
    db.drafts.map((t) => [t.id, t.name]),
    d.id,
  )}</select></label>
- <div class="flex">${btn("change:" + d.id, "编辑稿件", "pen-line")}${btn("speech:" + d.id, "复制口播", "copy")}${btn("sub:" + d.id, "下载字幕", "download")}</div>
+ <div class="flex">${btn("nav:quick:" + d.id, "小煤球制片", "sparkles", "soft")}${btn("change:" + d.id, "编辑稿件", "pen-line")}${btn("speech:" + d.id, "复制口播", "copy")}${btn("sub:" + d.id, "下载字幕", "download")}</div>
  <div class="fx-saved flex spread"><span><b>本稿动效</b>&ensp;${esc(summary(d.motion))}</span><div class="flex">${btn("nav:motion:" + d.id, "选动效", "wand-sparkles", "soft")}${btn("nav:materials:" + d.id, "动效广场", "film")}</div></div>
  ${currentArt(d)}${recording(d)}<details><summary>录屏清单 · ${d.shots.length} 镜</summary>${d.shots.map((s, i) => info(i + 1 + " · " + s.purpose, s.visual)).join("")}${info("检查", d.checklist)}</details>
  </div>
@@ -361,9 +361,10 @@ function mapping(rows, d) {
    .join("")}
  <div class="flex spread"><p>720 × 1280 · 24 fps · Huashu Motion</p>${btn("render", hasHost(d) && !d.setup?.host ? "合成走位样片" : "合成并打包", "clapperboard", "primary")}</div></div>`;
 }
-function outputs() {
+function outputs(draftId) {
   return `<div class="heading bar"><h2>成片与发布包</h2></div>${
     db.renders
+      .filter((r) => !draftId || r.draft === draftId)
       .map((r) => {
         const path = "/output/" + r.id + "/";
         return `<article class="panel pad band"><div class="flex spread"><h3>${r.guide ? "走位样片 · 待换真人　" : ""}${esc(r.name)}</h3><small>${date(r.created)}</small></div><p class="${r.status === "failed" ? "warn" : ""}">${esc(r.progress)}</p>

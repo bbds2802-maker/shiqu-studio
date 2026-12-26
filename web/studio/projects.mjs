@@ -1,3 +1,4 @@
+import { coalNotes } from "./coal.mjs";
 import { pick, getArt } from "./artwork.mjs";
 import { artNote } from "./motion-export.mjs";
 import { normalizeMotion } from "./motion.mjs";
@@ -7,7 +8,14 @@ import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { pipeline } from "node:stream/promises";
 import { createWriteStream, existsSync, mkdirSync, rmSync } from "node:fs";
-import { probe, plan, validate, produce, srt } from "./production.mjs";
+import {
+  probe,
+  plan,
+  validate,
+  produce,
+  produceTalk,
+  srt,
+} from "./production.mjs";
 import { studio } from "./analysis.mjs";
 const files = {
   "film.mp4": "video/mp4",
@@ -98,7 +106,9 @@ export function projects(root, state, save) {
     if (route === "shootingPlan") {
       guard(d, "找不到拍摄稿");
       return {
-        text: [shootingPlan(d), artNote(d)].filter(Boolean).join("\n\n"),
+        text: [shootingPlan(d), artNote(d), coalNotes(d)]
+          .filter(Boolean)
+          .join("\n\n"),
       };
     }
     if (route === "practice") {
@@ -205,7 +215,8 @@ export function projects(root, state, save) {
       save();
       return d.setup;
     }
-    if (route === "render") {
+    if (route === "render" || route === "talk") {
+      const solo = route === "talk";
       guard(d, "找不到拍摄稿");
       guard(
         !state.renders.some((r) => r.status === "active"),
@@ -218,20 +229,40 @@ export function projects(root, state, save) {
         ),
         "本机未找到 Huashu Motion。",
       );
-      validate(d, data, state.assets);
+      if (solo) {
+        const video = find(data.host);
+        guard(
+          video?.kind === "host" && video.audio,
+          "请选择带有声音的真人视频",
+        );
+        guard(
+          video.duration >= 2 && video.duration <= 180,
+          "请录制 2 到 180 秒的真人口播",
+        );
+        guard(d.shots?.length > 0 && d.shots.length <= 32, "请先确认拍摄稿");
+        data = {
+          id: d.id,
+          host: video.id,
+          music: d.talkMusic === "builtin" ? "builtin" : "none",
+          voice: "silent",
+        };
+      } else validate(d, data, state.assets);
       const row = {
         id: randomUUID(),
         draft: d.id,
         name: d.name,
-        guide: hasHost(d) && !data.host,
+        solo,
+        guide: !solo && hasHost(d) && !data.host,
         created: Date.now(),
         status: "active",
         progress: "准备合成",
       };
       state.renders.unshift(row);
-      d.setup = data;
+      if (solo) d.talkHost = data.host;
+      else d.setup = data;
       save();
-      produce(
+      const make = solo ? produceTalk : produce;
+      make(
         videoDir(row.id),
         structuredClone(d),
         data,
@@ -242,10 +273,10 @@ export function projects(root, state, save) {
           save();
         },
       )
-        .then((duration) => {
-          row.duration = duration;
+        .then((result) => {
+          row.duration = solo ? result.duration : result;
           row.status = "ready";
-          row.progress = "可预览";
+          row.progress = solo ? "可预览 · " + result.method : "可预览";
         })
         .catch((e) => {
           console.warn("制作失败", row.id, row.progress, e.code || e.name);

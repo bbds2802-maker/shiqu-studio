@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     ".workbench/**",
     "studio/motion-vendor/lottie.min.js",
+    "studio/coal-vendor/actor.js",
     "dist/**",
     "out/**",
     "build/**",

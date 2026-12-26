@@ -1,3 +1,4 @@
+import { withQuota } from "./quota.mjs";
 import { readFileSync } from "node:fs";
 const guide = readFileSync(
   new URL("../../.agents/skills/ai-life-creator/SKILL.md", import.meta.url),
@@ -150,7 +151,7 @@ export function threadFor(scratch, web) {
   const codex = new Codex({
     codexPathOverride: process.env.WORKBENCH_CODEX_PATH || undefined,
   });
-  return codex.startThread({
+  const thread = codex.startThread({
     workingDirectory: scratch,
     skipGitRepoCheck: true,
     sandboxMode: "read-only",
@@ -159,6 +160,7 @@ export function threadFor(scratch, web) {
     webSearchMode: web ? "live" : "disabled",
     modelReasoningEffort: "low",
   });
+  return { run: (...args) => withQuota(scratch, () => thread.run(...args)) };
 }
 export async function generate(kind, { job, dir, jobs, data }, scratch) {
   const web =

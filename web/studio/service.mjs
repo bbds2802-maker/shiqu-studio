@@ -28,6 +28,7 @@ if (process.argv[2] === "stop") {
       state.jobs.some(
         (j) => j.thinking || ["active", "queued"].includes(j.status),
       ) ||
+      state.writing?.status === "active" ||
       state.notion.progress ||
       state.renders.some((r) => r.status === "active")
     )

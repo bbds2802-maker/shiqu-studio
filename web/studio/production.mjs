@@ -1,3 +1,5 @@
+import { withCoal } from "./coal-export.mjs";
+import { coalNotes, revealOf } from "./coal.mjs";
 import { withArt, artNote } from "./motion-export.mjs";
 import {
   withMotion,
@@ -54,9 +56,38 @@ export async function probe(path, kind) {
     throw Error("无法读取素材，请使用常规视频或音频文件。");
   });
   const r = JSON.parse(stdout),
-    duration = Number(r.format?.duration),
     audio = r.streams.some((s) => s.codec_type === "audio"),
     v = r.streams.find((s) => s.codec_type === "video");
+  let duration = Number(r.format?.duration);
+  // Chromium MediaRecorder can emit unindexed WebM without a duration field.
+  if (!duration && kind === "host" && v && audio) {
+    const { stdout: times } = await cmd(
+      "ffmpeg",
+      [
+        "-nostdin",
+        "-v",
+        "error",
+        ...local,
+        "-i",
+        path,
+        "-t",
+        "181",
+        "-map",
+        "0:v:0",
+        "-c",
+        "copy",
+        "-f",
+        "null",
+        "-",
+        "-progress",
+        "pipe:1",
+      ],
+      undefined,
+      { timeout: 30000 },
+    );
+    duration =
+      Number([...times.matchAll(/out_time_us=(\d+)/g)].at(-1)?.[1]) / 1e6;
+  }
   ensure(duration > 0 && duration <= 600, "素材需为 10 分钟以内的有效片段");
   ensure(
     ["video", "host"].includes(kind)
@@ -355,7 +386,7 @@ export function validate(d, options, assets) {
 }
 export async function produce(dir, d, options, assets, path, progress) {
   validate(d, options, assets);
-  const { voice, music, rows } = options;
+  const { voice, rows } = options;
   const get = (id) => assets.find((a) => a.id === id);
   const work = join(dir, "cut");
   await mkdir(dir, { recursive: true, mode: 0o700 });
@@ -501,33 +532,166 @@ export async function produce(dir, d, options, assets, path, progress) {
         `${i + 1}. ${round(s.start)}–${round(s.end)} 秒 ${s.purpose}\n画面 ${s.visual}\n口播 ${s.voice}\n声音 ${s.sound}\n素材 ${get(s.clip).name} · 从 ${s.offset} 秒截取 ${s.length} 秒`,
     )
     .join("\n\n");
+  const cues = subtitles(shots);
+  const html = staged
+    ? presenterComposition(d, shots, duration, cues, escape, options)
+    : composition(d, shots, duration);
+  return finish({
+    dir,
+    work,
+    d,
+    shots,
+    duration,
+    cues,
+    html,
+    notes,
+    options,
+    path,
+    progress,
+    get,
+    subtitleText: srt(shots),
+  });
+}
+
+// One uninterrupted phone take. Never substitute an example or a reference for the user's own footage.
+export async function produceTalk(
+  dir,
+  original,
+  options,
+  assets,
+  path,
+  progress,
+) {
+  const { planTalk, cuesToSrt } = await import("./talkcut.mjs");
+  const { duration } = assets.find((a) => a.id === options.host);
+  const work = join(dir, "cut"),
+    file = path(options.host);
+  await mkdir(dir, { recursive: true, mode: 0o700 });
+  const plan = await planTalk(original, file, duration, progress);
+  progress("准备竖屏画面和真人原声");
+  await cmd(om, ["new", work], dir);
+  await ff(
+    work,
+    ...local,
+    "-i",
+    file,
+    "-map",
+    "0:v:0",
+    "-an",
+    "-vf",
+    "fps=24,scale=720:1280:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=720:1280:(ow-iw)/2:(oh-ih)/2:color=0x102231,setsar=1,tpad=stop_mode=clone:stop_duration=1",
+    "-t",
+    duration,
+    "-c:v",
+    "libx264",
+    "-pix_fmt",
+    "yuv420p",
+    "-crf",
+    17,
+    "-preset",
+    "veryfast",
+    "assets/base.mp4",
+    "-map",
+    "0:a:0",
+    "-vn",
+    "-af",
+    "aresample=48000:async=1:first_pts=0",
+    "-ac",
+    2,
+    "-c:a",
+    "pcm_s16le",
+    "speech.wav",
+  );
+  const reveal = revealOf(original);
+  const shots = plan.shots.map((s, i) => ({
+    ...s,
+    layout: "screen",
+    zoom: i !== reveal && i % 2 === 1,
+    x: 0.5,
+    y: 0.38,
+  }));
+  const d = { ...original, reveal, shots };
+  const cues = plan.cues;
+  const html = presenterComposition(
+    d,
+    shots,
+    duration,
+    cues,
+    escape,
+    {},
+  ).replace(
+    "</style>",
+    ".badge{top:75px!important;font-size:48px!important;line-height:1.2!important}.caption span{font-size:38px;max-width:100%;border-bottom:4px solid #d4fa75}#zoom{transform-origin:50% 38%}</style>",
+  );
+  const notes = plan.method + "。使用单条原声视频，不添加参考片或额外录屏。";
+  await finish({
+    dir,
+    work,
+    d,
+    shots,
+    duration,
+    cues,
+    html,
+    notes,
+    options,
+    path,
+    progress,
+    subtitleText: cuesToSrt(cues),
+    solo: true,
+  });
+  return { duration, method: plan.method };
+}
+
+async function finish({
+  dir,
+  work,
+  d,
+  shots,
+  duration,
+  cues,
+  html,
+  notes,
+  options,
+  path,
+  progress,
+  subtitleText,
+  solo,
+  get = () => null,
+}) {
+  const { voice, music } = options;
+  const animated = withMotion(html, d, shots, cues, duration);
+  const art = await withArt(animated, d, shots, work);
   await writeFile(
     join(work, "index.html"),
-    await withArt(
-      withMotion(
-        staged
-          ? presenterComposition(
-              d,
-              shots,
-              duration,
-              subtitles(shots),
-              escape,
-              options,
-            )
-          : composition(d, shots, duration),
-        d,
-        shots,
-        subtitles(shots),
-        duration,
-      ),
-      d,
-      shots,
-      work,
-    ),
+    await withCoal(art, d, shots, work),
   );
+  const plan = solo
+    ? shots
+        .map((s, i) =>
+          [
+            i + 1,
+            round(s.start) + "–" + round(s.end) + " 秒",
+            s.voice || "停顿",
+          ].join(" · "),
+        )
+        .join("\n")
+    : shootingPlan(d, shots);
   await writeFile(
     join(dir, "treatment.md"),
-    `# ${d.name}\n\n${d.style?.name || "AI 生活发现"}\n\n${shootingPlan(d, shots)}\n\n## 动效\n\n${summary(d.motion)}\n${artNote(d)}\n\n## 素材与剪辑\n\n${notes}\n\n${d.checklist || ""}`,
+    [
+      "# " + d.name,
+      d.show?.name || d.style?.name || "AI 生活发现",
+      plan,
+      "## 动效",
+      summary(d.motion),
+      artNote(d),
+      coalNotes(d, shots),
+      "## 素材与剪辑",
+      notes,
+      d.checklist,
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
   );
   progress("Huashu Motion · 合成画面、运镜与字幕");
   await cmd(
@@ -614,7 +778,7 @@ export async function produce(dir, d, options, assets, path, progress) {
     "2",
     "cover.jpg",
   );
-  await writeFile(join(dir, "captions.srt"), srt(shots));
+  await writeFile(join(dir, "captions.srt"), subtitleText);
   await writeFile(
     join(dir, "post.txt"),
     [
